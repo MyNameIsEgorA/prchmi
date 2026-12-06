@@ -1,0 +1,102 @@
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/manrope/800.css";
+@import "@fontsource/unbounded/500.css";
+@import "@fontsource/unbounded/600.css";
+@import "@fontsource/unbounded/700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f3f1ea;
+  --color-canvas-deep: #eae6dc;
+  --color-surface: #ffffff;
+  --color-ink: #17161c;
+  --color-ink-soft: #4c4954;
+  --color-muted: #8b8794;
+  --color-line: #e7e3d8;
+  --color-line-strong: #d8d3c5;
+
+  --color-sun: #f7c948;
+  --color-sun-soft: #fff3c2;
+  --color-sun-deep: #e5b01c;
+  --color-violet: #6d3bf5;
+  --color-violet-soft: #ede7ff;
+  --color-coral: #ff7a45;
+  --color-coral-soft: #ffe8dd;
+  --color-mint: #129e74;
+  --color-mint-soft: #dcf6ec;
+  --color-rose: #e5484d;
+  --color-rose-soft: #fde6e7;
+  --color-sky: #3d8bfd;
+  --color-sky-soft: #e5efff;
+
+  --shadow-soft: 0 24px 60px -28px rgba(23, 22, 28, 0.35);
+  --shadow-card: 0 18px 40px -26px rgba(23, 22, 28, 0.35);
+  --shadow-float: 0 16px 40px -18px rgba(23, 22, 28, 0.28);
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 22, 28, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 22, 28, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@utility studio-dots {
+  background-image: radial-gradient(rgba(23, 22, 28, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-in {
+  animation: float-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

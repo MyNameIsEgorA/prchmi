@@ -1,3 +1,4 @@
+import { useEffect, useRef, type ReactNode } from "react"
 import { Link } from "react-router-dom"
 import {
   ArrowRight,
@@ -19,6 +20,7 @@ import { PhoneFrame } from "../components/mobile"
 import { Scaled } from "../components/scaled"
 import { Badge, Button, Cover, Progress, StatusBadge, Waveform } from "../components/primitives"
 import { useInView } from "../lib/useInView"
+import { cn } from "../lib/cn"
 import { cover } from "../data"
 import {
   ROLE_META,
@@ -52,6 +54,43 @@ function LazyPreview({
           <span className="size-7 animate-spin rounded-full border-2 border-line-strong border-t-violet" />
         </div>
       )}
+    </div>
+  )
+}
+
+function HorizontalScroller({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+
+    const onWheel = (event: WheelEvent) => {
+      const maxScroll = element.scrollWidth - element.clientWidth
+      if (maxScroll <= 2) return
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
+
+      const atStart = element.scrollLeft <= 0
+      const atEnd = element.scrollLeft >= maxScroll - 1
+      if ((event.deltaY > 0 && !atEnd) || (event.deltaY < 0 && !atStart)) {
+        element.scrollLeft += event.deltaY
+        event.preventDefault()
+      }
+    }
+
+    element.addEventListener("wheel", onWheel, { passive: false })
+    return () => element.removeEventListener("wheel", onWheel)
+  }, [])
+
+  return (
+    <div ref={ref} className={cn("overscroll-x-contain", className)}>
+      {children}
     </div>
   )
 }
@@ -95,7 +134,7 @@ function ScreenCard({ screen }: { screen: ScreenDef }) {
 function DesktopCard({ screen }: { screen: ScreenDef }) {
   const Component = screen.component
   return (
-    <Link to={`/screen/${screen.id}`} className="group block">
+    <Link to={`/screen/${screen.id}`} className="group block w-[600px] shrink-0 snap-start">
       <article className="rounded-[26px] border border-line bg-white p-3 transition duration-300 group-hover:-translate-y-1.5 group-hover:border-line-strong group-hover:shadow-card">
         <div className="flex h-[347px] items-center justify-center overflow-hidden rounded-[18px] bg-canvas-deep/70 p-3">
           <LazyPreview width={DESKTOP_PREVIEW.boxWidth} height={DESKTOP_PREVIEW.boxHeight}>
@@ -178,17 +217,17 @@ function RoleSection({ role }: { role: Role }) {
           <div key={group.title}>
             <GroupHeading title={group.title} count={group.items.length} />
             {role === "listener" ? (
-              <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:-mx-8 md:px-8">
+              <HorizontalScroller className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:-mx-8 md:px-8">
                 {group.items.map((screen) => (
                   <ScreenCard key={screen.id} screen={screen} />
                 ))}
-              </div>
+              </HorizontalScroller>
             ) : (
-              <div className="grid gap-5 xl:grid-cols-2">
+              <HorizontalScroller className="h-scroll -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-3 md:-mx-8 md:px-8">
                 {group.items.map((screen) => (
                   <DesktopCard key={screen.id} screen={screen} />
                 ))}
-              </div>
+              </HorizontalScroller>
             )}
           </div>
         ))}

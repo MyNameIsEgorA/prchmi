@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/screen/:path*", "destination": "/index.html" },
+    { "source": "/raw/:path*", "destination": "/index.html" }
+  ]
+}

@@ -191,7 +191,7 @@ export function Progress({
   return (
     <div className={cn("h-1.5 w-full overflow-hidden rounded-full bg-line", trackClassName, className)}>
       <div
-        className={cn("h-full rounded-full bg-violet", barClassName)}
+        className={cn("h-full rounded-full", barClassName ?? "bg-violet")}
         style={{ width: `${Math.min(Math.max(value, 0), 100)}%` }}
       />
     </div>

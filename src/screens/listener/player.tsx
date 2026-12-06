@@ -363,6 +363,7 @@ export function OfflineErrorScreen() {
             size="lg"
             className="mt-5 w-full"
             icon={<ArrowClockwise size={18} weight="bold" />}
+            disabled
           >
             Скачать снова
           </Button>
@@ -375,7 +376,7 @@ export function OfflineErrorScreen() {
             Удалить из устройства
           </Button>
           <p className="mt-4 text-[10.5px] font-semibold text-muted">
-            Доступно 64 МБ · скачивание продолжится при появлении сети
+            Повторное скачивание доступно после подключения к сети
           </p>
         </div>
       </div>

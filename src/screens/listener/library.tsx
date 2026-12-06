@@ -1,11 +1,14 @@
 import {
+  ArrowClockwise,
   CaretLeft,
   CaretRight,
   Check,
   CheckCircle,
   CloudCheck,
+  Crown,
   DotsThree,
   DownloadSimple,
+  HardDrive,
   HeartStraight,
   ListPlus,
   Lock,
@@ -16,7 +19,9 @@ import {
   ShareNetwork,
   Shuffle,
   Trash,
+  WarningCircle,
   WifiHigh,
+  WifiSlash,
   X,
 } from "@phosphor-icons/react"
 import {
@@ -34,7 +39,7 @@ import {
   IconButton,
   Progress,
 } from "../../components/primitives"
-import { LISTENER, NOW_PLAYING, PLAYLISTS, SUBSCRIPTION, TRACKS, cover } from "../../data"
+import { LISTENER, NOW_PLAYING, PLAYLISTS, PRICE, SUBSCRIPTION, TRACKS, cover } from "../../data"
 
 function PlaylistMosaic({
   images,
@@ -458,6 +463,282 @@ export function DownloadProgressScreen() {
             Отменить
           </Button>
         </div>
+      </Sheet>
+    </MobileScreen>
+  )
+}
+
+
+export function PlaylistCreateEmptyScreen() {
+  return (
+    <MobileScreen nav="library">
+      <LibraryBody />
+      <Sheet>
+        <div className="flex items-start justify-between">
+          <div>
+            <h2 className="font-display text-[21px] tracking-tight">Новый плейлист</h2>
+            <p className="mt-1 text-[11.5px] font-medium text-muted">Соберите подборку и вернитесь к ней на любом устройстве.</p>
+          </div>
+          <Badge tone="rose">Ошибка</Badge>
+        </div>
+
+        <div className="mt-5 flex items-center gap-3">
+          <PlaylistMosaic images={PLAYLISTS[1].covers} className="size-[58px]" rounded="rounded-2xl" />
+          <div className="flex-1">
+            <p className="text-[10.5px] font-bold text-muted">Название</p>
+            <div className="mt-1 flex h-12 items-center rounded-xl border-2 border-rose bg-rose-soft/25 px-4">
+              <span className="text-[14px] font-semibold text-muted">Введите название</span>
+              <span className="ml-0.5 h-4 w-[2px] bg-rose" />
+            </div>
+            <p className="mt-1.5 flex items-center gap-1 text-[10.5px] font-bold text-rose">
+              <WarningCircle size={12} weight="fill" />
+              Название не может быть пустым
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex items-center justify-between rounded-xl bg-canvas px-4 py-3">
+          <div>
+            <p className="text-[12px] font-bold">Приватный плейлист</p>
+            <p className="text-[10px] font-semibold text-muted">Виден только вам</p>
+          </div>
+          <span className="relative h-6 w-11 rounded-full bg-line-strong">
+            <span className="absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow" />
+          </span>
+        </div>
+
+        <div className="mt-5 flex gap-3">
+          <Button variant="soft" className="flex-1">
+            Отмена
+          </Button>
+          <Button variant="sun" className="flex-1" disabled>
+            Создать
+          </Button>
+        </div>
+      </Sheet>
+    </MobileScreen>
+  )
+}
+
+export function PlaylistCreateFailedScreen() {
+  return (
+    <MobileScreen nav="library">
+      <LibraryBody />
+      <Sheet>
+        <div className="flex items-start gap-2.5 rounded-xl border border-rose/25 bg-rose-soft px-3.5 py-3 text-rose">
+          <WarningCircle size={20} weight="fill" className="mt-0.5 shrink-0" />
+          <div>
+            <p className="text-[11.5px] font-extrabold">Не удалось создать плейлист</p>
+            <p className="text-[10.5px] font-semibold text-rose/75">
+              Сохранение не подтверждено. Проверьте соединение и повторите.
+            </p>
+          </div>
+        </div>
+
+        <h2 className="mt-4 font-display text-[21px] tracking-tight">Новый плейлист</h2>
+        <div className="mt-4 flex items-center gap-3">
+          <PlaylistMosaic images={PLAYLISTS[1].covers} className="size-[58px]" rounded="rounded-2xl" />
+          <div className="flex-1">
+            <p className="text-[10.5px] font-bold text-muted">Название</p>
+            <div className="mt-1 flex h-12 items-center rounded-xl border-2 border-violet bg-white px-4">
+              <span className="text-[14px] font-extrabold">Ночная волна</span>
+              <span className="ml-0.5 h-4 w-[2px] bg-violet" />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-4 flex items-center justify-between rounded-xl bg-canvas px-4 py-3">
+          <div>
+            <p className="text-[12px] font-bold">Приватный плейлист</p>
+            <p className="text-[10px] font-semibold text-muted">Виден только вам</p>
+          </div>
+          <span className="relative h-6 w-11 rounded-full bg-line-strong">
+            <span className="absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow" />
+          </span>
+        </div>
+
+        <div className="mt-5 flex gap-3">
+          <Button variant="soft" className="flex-1">
+            Отмена
+          </Button>
+          <Button variant="sun" className="flex-1" icon={<ArrowClockwise size={16} weight="bold" />}>
+            Повторить
+          </Button>
+        </div>
+      </Sheet>
+    </MobileScreen>
+  )
+}
+
+export function AddToPlaylistEmptyScreen() {
+  return (
+    <MobileScreen nav="library">
+      <PlaylistBody />
+      <Sheet>
+        <h2 className="font-display text-[20px] tracking-tight">Добавить в плейлист</h2>
+
+        <div className="mt-3 flex items-center gap-3 rounded-2xl bg-canvas p-2.5">
+          <Cover src={NOW_PLAYING.cover} size={40} rounded="rounded-xl" />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[12px] font-extrabold">{NOW_PLAYING.title}</p>
+            <p className="text-[10.5px] font-semibold text-muted">{NOW_PLAYING.artist}</p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-col items-center rounded-2xl border border-dashed border-line-strong bg-canvas/60 px-5 py-7 text-center">
+          <span className="flex size-14 items-center justify-center rounded-full bg-white text-muted shadow-sm">
+            <ListPlus size={24} weight="bold" />
+          </span>
+          <p className="mt-3 text-[13px] font-extrabold">У вас пока нет плейлистов</p>
+          <p className="mt-1 max-w-[240px] text-[10.5px] font-semibold leading-snug text-muted">
+            Создайте первый плейлист, чтобы сохранить в него этот трек.
+          </p>
+        </div>
+
+        <div className="mt-3 flex items-center gap-3 border-t border-line pt-3">
+          <span className="flex size-11 items-center justify-center rounded-xl border border-dashed border-line-strong text-muted">
+            <Plus size={19} weight="bold" />
+          </span>
+          <p className="text-[12.5px] font-bold text-ink-soft">Создать новый плейлист</p>
+        </div>
+
+        <Button variant="soft" className="mt-3 w-full">
+          Вернуться к треку
+        </Button>
+      </Sheet>
+    </MobileScreen>
+  )
+}
+
+export function DownloadNoSpaceScreen() {
+  return (
+    <MobileScreen nav="library">
+      <DownloadsBody />
+      <Sheet>
+        <div className="flex items-start gap-3">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-rose-soft text-rose">
+            <HardDrive size={24} weight="bold" />
+          </span>
+          <div>
+            <h2 className="font-display text-[20px] tracking-tight">Недостаточно места</h2>
+            <p className="mt-1 text-[11px] font-semibold text-muted">Для загрузки трека нужно освободить ещё 24 МБ.</p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-canvas/60 p-3">
+          <Cover src={TRACKS[4].cover} size={46} rounded="rounded-xl" />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[13px] font-extrabold">{TRACKS[4].title}</p>
+            <p className="text-[10.5px] font-semibold text-muted">{TRACKS[4].artist} · WAV · 16,2 МБ</p>
+          </div>
+        </div>
+
+        <div className="mt-4 rounded-xl border border-line bg-white p-3.5">
+          <div className="flex items-center justify-between text-[10.5px] font-bold">
+            <span className="text-muted">Свободно на устройстве</span>
+            <span className="text-rose">8 МБ из 512 МБ</span>
+          </div>
+          <Progress value={98} className="mt-2" barClassName="bg-rose" />
+        </div>
+
+        <div className="mt-4 flex gap-3">
+          <Button variant="outline" className="flex-1">
+            Отмена
+          </Button>
+          <Button variant="sun" className="flex-1">
+            Управлять хранилищем
+          </Button>
+        </div>
+      </Sheet>
+    </MobileScreen>
+  )
+}
+
+export function DownloadInterruptedScreen() {
+  return (
+    <MobileScreen nav="library">
+      <DownloadsBody />
+      <Sheet>
+        <div className="flex items-start gap-3">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-sun-soft text-[#8a6400]">
+            <WifiSlash size={24} weight="bold" />
+          </span>
+          <div>
+            <h2 className="font-display text-[20px] tracking-tight">Загрузка прервалась</h2>
+            <p className="mt-1 text-[11px] font-semibold text-muted">Соединение потеряно. Загружено 38%.</p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-canvas/60 p-3">
+          <Cover src={TRACKS[4].cover} size={46} rounded="rounded-xl" />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[13px] font-extrabold">{TRACKS[4].title}</p>
+            <p className="text-[10.5px] font-semibold text-muted">{TRACKS[4].artist} · 16,2 МБ</p>
+          </div>
+          <Badge tone="sun">Прервано</Badge>
+        </div>
+
+        <div className="mt-3">
+          <Progress value={38} className="h-1.5" />
+          <div className="mt-1.5 flex justify-between text-[10px] font-bold">
+            <span className="text-muted">6,2 МБ из 16,2 МБ</span>
+            <span className="text-violet">38%</span>
+          </div>
+        </div>
+
+        <div className="mt-4 flex gap-3">
+          <Button variant="outline" className="flex-1">
+            Отменить
+          </Button>
+          <Button variant="sun" className="flex-1" icon={<ArrowClockwise size={16} weight="bold" />}>
+            Повторить
+          </Button>
+        </div>
+      </Sheet>
+    </MobileScreen>
+  )
+}
+
+export function DownloadNoSubscriptionScreen() {
+  return (
+    <MobileScreen nav="library">
+      <PlaylistBody />
+      <Sheet>
+        <div className="flex items-start gap-3">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-sun-soft text-[#8a6400]">
+            <Crown size={24} weight="fill" />
+          </span>
+          <div>
+            <h2 className="font-display text-[20px] tracking-tight">Скачивание по подписке</h2>
+            <p className="mt-1 text-[11px] font-semibold text-muted">
+              Скачивать треки и слушать их офлайн можно с Volna Plus.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-canvas/60 p-3">
+          <Cover src={NOW_PLAYING.cover} size={46} rounded="rounded-xl" />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[13px] font-extrabold">{NOW_PLAYING.title}</p>
+            <p className="text-[10.5px] font-semibold text-muted">{NOW_PLAYING.artist} · {NOW_PLAYING.duration}</p>
+          </div>
+          <Lock size={16} className="text-muted" />
+        </div>
+
+        <div className="mt-4 flex items-center justify-between rounded-xl border border-line bg-white px-4 py-3">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-wider text-muted">Volna Plus · 1 месяц</p>
+            <p className="mt-0.5 text-[11px] font-semibold text-ink-soft">Скачивание и офлайн-доступ</p>
+          </div>
+          <p className="font-display text-[18px]">{PRICE}</p>
+        </div>
+
+        <Button variant="sun" size="lg" className="mt-4 w-full">
+          Оформить за {PRICE}
+        </Button>
+        <Button variant="ghost" size="md" className="mt-1 w-full">
+          Не сейчас
+        </Button>
       </Sheet>
     </MobileScreen>
   )

@@ -1,11 +1,14 @@
 import {
+  ArrowClockwise,
   ArrowRight,
   CaretLeft,
   Clock,
+  CloudSlash,
   DotsThree,
   MagnifyingGlass,
   Play,
   Sparkle,
+  WifiSlash,
   X,
 } from "@phosphor-icons/react"
 import {
@@ -124,6 +127,27 @@ export function SearchScreen() {
   )
 }
 
+const MIRA_RESULTS = [
+  TRACKS[0],
+  TRACKS[1],
+  {
+    ...TRACKS[0],
+    id: "mira-midnight",
+    title: "Полночь",
+    cover: cover("cover-vinyl"),
+    duration: "3:14",
+    downloaded: false,
+  },
+  {
+    ...TRACKS[0],
+    id: "mira-hold-on",
+    title: "Не отпускай",
+    cover: cover("cover-studio"),
+    duration: "3:51",
+    downloaded: false,
+  },
+]
+
 export function SearchResultsScreen() {
   return (
     <MobileScreen nav="search" miniPlayer>
@@ -161,12 +185,11 @@ export function SearchResultsScreen() {
             </div>
             <p className="text-[11px] font-semibold text-muted">Исполнитель · 128K слушателей</p>
           </div>
-          <span className="rounded-full border border-ink px-3.5 py-1.5 text-[11px] font-bold">Подписаться</span>
         </div>
 
         <SectionTitle title="Треки" className="mt-6" action={<span className="text-[11px] font-bold text-muted">4 результата</span>} />
         <div className="mt-1 px-6">
-          {[TRACKS[0], TRACKS[1], TRACKS[5], TRACKS[6]].map((track, index) => (
+          {MIRA_RESULTS.map((track, index) => (
             <TrackRow
               key={track.id}
               src={track.cover}
@@ -179,12 +202,17 @@ export function SearchResultsScreen() {
           ))}
         </div>
 
-        <SectionTitle title="Похожие запросы" className="mt-5" />
-        <div className="mt-3 flex gap-2 overflow-hidden px-6">
-          {["MIRA live", "Neon Nights", "Ночной город"].map((tag) => (
-            <span key={tag} className="shrink-0 rounded-full bg-white px-3.5 py-2 text-[11px] font-bold text-ink-soft">
-              {tag}
-            </span>
+        <SectionTitle title="Рекомендуем" className="mt-5" action={<span className="text-[11px] font-bold text-muted">Не по запросу</span>} />
+        <div className="mt-1 px-6">
+          {[TRACKS[5], TRACKS[6]].map((track) => (
+            <TrackRow
+              key={track.id}
+              src={track.cover}
+              title={track.title}
+              artist={track.artist}
+              duration={track.duration}
+              downloaded={track.downloaded}
+            />
           ))}
         </div>
       </div>
@@ -340,6 +368,104 @@ export function RecommendationsPersonalScreen() {
               downloaded={track.downloaded}
             />
           ))}
+        </div>
+      </div>
+    </MobileScreen>
+  )
+}
+
+
+export function PlaybackErrorScreen() {
+  return (
+    <MobileScreen nav="search">
+      <div className="flex h-full flex-col overflow-hidden">
+        <div className="flex items-center gap-3 px-6 pt-2">
+          <IconButton variant="soft">
+            <CaretLeft size={19} weight="bold" />
+          </IconButton>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-muted">Воспроизведение</p>
+        </div>
+
+        <div className="flex flex-1 flex-col items-center justify-center px-7 pb-8 text-center">
+          <span className="flex size-24 items-center justify-center rounded-full bg-rose-soft text-rose">
+            <WifiSlash size={44} weight="bold" />
+          </span>
+          <h1 className="mt-6 font-display text-[22px] tracking-tight">Не удалось включить трек</h1>
+          <p className="mt-2 text-[12.5px] font-medium leading-relaxed text-muted">
+            Нет связи или аудио недоступно. Проверьте подключение к сети и попробуйте снова.
+          </p>
+
+          <div className="mt-7 flex w-full items-center gap-3 rounded-2xl border border-line bg-white p-3 text-left">
+            <Cover src={NOW_PLAYING.cover} size={52} rounded="rounded-xl" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-extrabold">{NOW_PLAYING.title}</p>
+              <p className="text-[11px] font-semibold text-muted">{NOW_PLAYING.artist} · {NOW_PLAYING.duration}</p>
+            </div>
+            <Badge tone="rose">Ошибка</Badge>
+          </div>
+
+          <Button
+            variant="sun"
+            size="lg"
+            className="mt-5 w-full"
+            icon={<ArrowClockwise size={18} weight="bold" />}
+          >
+            Повторить
+          </Button>
+          <Button variant="outline" size="lg" className="mt-3 w-full">
+            Выбрать другой трек
+          </Button>
+          <p className="mt-4 text-[10.5px] font-semibold text-muted">
+            Воспроизведение начнётся только после успешного подключения к сервису.
+          </p>
+        </div>
+      </div>
+    </MobileScreen>
+  )
+}
+
+export function RecommendationsErrorScreen() {
+  return (
+    <MobileScreen nav="home">
+      <div className="flex h-full flex-col overflow-hidden">
+        <MobileHeader
+          eyebrow="Рекомендации"
+          title="Для вас"
+          subtitle="Не удалось получить подборку"
+          action={<Badge tone="rose" dot="bg-rose">Ошибка</Badge>}
+        />
+
+        <div className="flex flex-1 flex-col items-center justify-center px-7 pb-8 text-center">
+          <span className="flex size-24 items-center justify-center rounded-full bg-violet-soft text-violet">
+            <CloudSlash size={44} weight="bold" />
+          </span>
+          <h2 className="mt-6 font-display text-[22px] tracking-tight">Подборка недоступна</h2>
+          <p className="mt-2 text-[12.5px] font-medium leading-relaxed text-muted">
+            Сервис не смог собрать рекомендации. Проверьте соединение и обновите экран.
+          </p>
+
+          <Button
+            variant="sun"
+            size="lg"
+            className="mt-6 w-full"
+            icon={<ArrowClockwise size={18} weight="bold" />}
+          >
+            Обновить
+          </Button>
+          <Button variant="outline" size="lg" className="mt-3 w-full">
+            Открыть поиск
+          </Button>
+
+          <div className="mt-8 w-full rounded-2xl border border-line bg-white p-4 text-left">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-muted">Пока можно начать с поиска</p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {["MIRA", "Hip Hop", "Jazz", "Ночной город"].map((tag) => (
+                <span key={tag} className="rounded-full bg-canvas px-3 py-1.5 text-[10.5px] font-bold text-ink-soft">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </MobileScreen>

@@ -145,7 +145,7 @@ export const ARTISTS = [
   {
     id: "abhiflix",
     name: "ABHIFLIX",
-    avatar: avatar("artist"),
+    avatar: avatar("abhiflix"),
     cover: cover("cover-yellow"),
     listeners: "84K",
     tag: "Хип-хоп",
@@ -153,7 +153,7 @@ export const ARTISTS = [
   {
     id: "kosmos",
     name: "KOSMOS",
-    avatar: avatar("artist"),
+    avatar: avatar("kosmos"),
     cover: cover("cover-concert"),
     listeners: "61K",
     tag: "Электроника",
@@ -254,7 +254,7 @@ export const ARTIST_APPLICATIONS: Application[] = [
     decision: "02.12.2026, 11:40",
     moderator: "А. Соколова",
     reason:
-      "Обложка не соответствует требованиям: разрешение ниже 1400 × 1400 px. Загрузите изображение в более высоком качестве и отправьте заявку повторно.",
+      "Аудиозапись обрывается до окончания трека. Загрузите полную версию и отправьте заявку повторно.",
     duration: "3:58",
     format: "WAV",
     size: "44 МБ",
@@ -373,7 +373,7 @@ export const DECISIONS: Decision[] = [
     status: "rejected",
     moderator: "А. Соколова",
     date: "02.12.2026, 11:40",
-    reason: "Обложка не соответствует требованиям по разрешению.",
+    reason: "Обложка не соответствует требованиям к оформлению.",
   },
   {
     id: "A-2045",
@@ -390,7 +390,7 @@ export const DECISIONS: Decision[] = [
     status: "rejected",
     moderator: "И. Гордеев",
     date: "25.11.2026, 12:22",
-    reason: "Неполные метаданные: не указано имя исполнителя.",
+    reason: "Аудиозапись обрывается до окончания трека.",
   },
   {
     id: "A-2043",
@@ -415,7 +415,7 @@ export const SUBSCRIPTION = {
 export const LISTENER = {
   name: "Егор",
   fullName: "Егор Анахин",
-  avatar: avatar("mira"),
+  avatar: avatar("egor"),
 }
 
 export const ARTIST = {
@@ -428,7 +428,7 @@ export const ARTIST = {
 export const MODERATOR = {
   name: "Алина Соколова",
   short: "А. Соколова",
-  avatar: avatar("moderator"),
+  avatar: avatar("alina"),
 }
 
 export const PRICE = "299 ₽"

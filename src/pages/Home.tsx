@@ -349,6 +349,8 @@ function Hero() {
   const HomeC = home.component
   const PlayerC = player.component
   const SubC = subscription.component
+  const mobileCount = screensByRole("listener").length
+  const desktopCount = screensByRole("artist").length + screensByRole("moderator").length
 
   return (
     <section className="relative pt-10 md:pt-16">
@@ -370,8 +372,8 @@ function Hero() {
             интерфейсах<span className="text-violet">.</span>
           </h1>
           <p className="mt-5 max-w-[560px] text-[13.5px] font-medium leading-relaxed text-muted">
-            39 статичных экранов музыкального сервиса Volna: мобильное приложение слушателя, кабинет исполнителя и
-            веб-панель модератора. Все данные вымышленные, сценарии — из лабораторных работ.
+            {screens.length} статичных экранов музыкального сервиса Volna: мобильное приложение слушателя, кабинет
+            исполнителя и веб-панель модератора. Все данные вымышленные, сценарии — из лабораторных работ.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-2">
@@ -404,10 +406,10 @@ function Hero() {
 
           <div className="mt-9 grid max-w-[520px] grid-cols-4 gap-3">
             {[
-              { value: "39", label: "экранов" },
+              { value: String(screens.length), label: "экранов" },
               { value: "3", label: "роли" },
-              { value: "23", label: "мобильных" },
-              { value: "16", label: "десктоп" },
+              { value: String(mobileCount), label: "мобильных" },
+              { value: String(desktopCount), label: "десктоп" },
             ].map((stat) => (
               <div key={stat.label} className="rounded-2xl border border-line bg-white/70 px-3 py-2.5">
                 <p className="font-display text-[20px] leading-none">{stat.value}</p>

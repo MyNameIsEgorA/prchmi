@@ -7,6 +7,7 @@ import {
   Check,
   CheckCircle,
   CloudArrowUp,
+  CloudSlash,
   DotsThree,
   Eye,
   FileAudio,
@@ -148,7 +149,7 @@ export function ArtistDashboardScreen() {
                 Совет
               </div>
               <p className="mt-2 text-[12.5px] font-bold leading-snug text-[#5e4700]">
-                Обложка не ниже 1400×1400 px проходит модерацию быстрее.
+                Качественная обложка помогает пройти модерацию быстрее.
               </p>
             </div>
           </div>
@@ -255,7 +256,7 @@ function UploadChecklist({ state = "ok" }: { state?: "ok" | "error" }) {
     state === "ok"
       ? [
           { label: "Аудиофайл", text: "night-city-final.wav · 41 МБ", done: true },
-          { label: "Обложка", text: "1400×1400 px · JPG", done: true },
+          { label: "Обложка", text: "загружена", done: true },
           { label: "Название трека", text: "Ночной город", done: true },
           { label: "Имя исполнителя", text: "MIRA", done: true },
         ]
@@ -328,7 +329,7 @@ export function ArtistUploadScreen() {
                 <Cover src="/covers/cover-cassette.jpg" size={84} rounded="rounded-xl" />
                 <div className="flex-1">
                   <p className="text-[12.5px] font-extrabold">cover-night-city.jpg</p>
-                  <p className="text-[10.5px] font-semibold text-muted">1400 × 1400 px · JPG · 1,8 МБ</p>
+                  <p className="text-[10.5px] font-semibold text-muted">Изображение · 1,8 МБ</p>
                   <p className="mt-1.5 flex items-center gap-1 text-[10px] font-bold text-mint">
                     <CheckCircle size={12} weight="fill" />
                     Соответствует требованиям
@@ -370,7 +371,7 @@ export function ArtistUploadScreen() {
                     <Bell size={13} weight="fill" />
                     Push о решении
                   </p>
-                  <p className="mt-0.5 text-[9.5px] font-semibold text-muted">{ARTIST.email}</p>
+                  <p className="mt-0.5 text-[9.5px] font-semibold text-muted">На это устройство</p>
                 </div>
                 <Toggle on />
               </div>
@@ -382,7 +383,7 @@ export function ArtistUploadScreen() {
                 <Bullet>При отказе сохранится причина — её можно прочитать здесь.</Bullet>
               </div>
               <div className="mt-4 rounded-lg bg-sun-soft px-3 py-2 text-[10px] font-bold leading-snug text-[#7a5a00]">
-                Обложка не ниже 1400 × 1400 px проходит проверку быстрее.
+                Качественная обложка помогает пройти проверку быстрее.
               </div>
             </Panel>
           </div>
@@ -443,7 +444,7 @@ export function ArtistUploadErrorsScreen() {
                 </span>
                 <div className="flex-1">
                   <p className="text-[12.5px] font-extrabold text-rose">Обложка не загружена</p>
-                  <p className="text-[10.5px] font-semibold text-muted">Требуется JPG или PNG не ниже 1400 × 1400 px</p>
+                  <p className="text-[10.5px] font-semibold text-muted">Загрузите изображение для обложки трека</p>
                   <p className="mt-1.5 text-[10px] font-bold text-rose">Загрузите файл обложки</p>
                 </div>
                 <Button variant="outline" size="sm">Выбрать файл</Button>
@@ -477,10 +478,9 @@ export function ArtistUploadErrorsScreen() {
             </Panel>
             <Panel title="Требования к обложке" subtitle="Проверяется автоматически">
               <div className="space-y-2 text-[11px] font-semibold text-ink-soft">
-                <p>· JPG или PNG</p>
-                <p>· Не менее 1400 × 1400 px</p>
-                <p>· Без сторонних логотипов и текста</p>
-                <p>· До 10 МБ</p>
+                <p>· Изображение в хорошем качестве</p>
+                <p>· Подходит для обложки трека</p>
+                <p>· Без посторонних логотипов и текста</p>
               </div>
               <div className="mt-3 rounded-lg bg-sun-soft px-3 py-2 text-[10px] font-bold leading-snug text-[#7a5a00]">
                 Черновик сохраняется автоматически. Можно вернуться и догрузить обложку позже.
@@ -570,7 +570,72 @@ export function ArtistUploadSuccessScreen() {
                 <p className="text-[11.5px] font-extrabold">Push включён</p>
               </div>
               <p className="mt-2 text-[11px] font-semibold leading-relaxed text-muted">
-                Уведомление придёт на {ARTIST.email} сразу после решения модератора.
+                Push-уведомление придёт на это устройство сразу после решения модератора.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </DesktopShell>
+  )
+}
+
+
+export function ArtistUploadSaveErrorScreen() {
+  return (
+    <DesktopShell role="artist" active="upload">
+      <div className="flex h-full items-center justify-center p-8">
+        <div className="grid w-full max-w-[980px] grid-cols-[1.2fr_1fr] gap-6">
+          <div className="rounded-[28px] border border-line bg-white p-8 text-center">
+            <span className="mx-auto flex size-20 items-center justify-center rounded-full bg-sun-soft text-[#8a6400]">
+              <CloudSlash size={50} weight="bold" />
+            </span>
+            <h1 className="mt-5 font-display text-[24px] tracking-tight">Отправка не подтверждена</h1>
+            <p className="mx-auto mt-2 max-w-[390px] text-[12.5px] font-medium leading-relaxed text-muted">
+              Связь прервалась до сохранения заявки. Проверьте список своих заявок перед повторной отправкой.
+            </p>
+
+            <div className="mt-6 flex items-center gap-3 rounded-2xl border border-line bg-canvas/60 p-3.5 text-left">
+              <Cover src="/covers/cover-cassette.jpg" size={56} rounded="rounded-xl" />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[13px] font-extrabold">Ночной город</p>
+                <p className="text-[10.5px] font-semibold text-muted">MIRA · 3:42</p>
+              </div>
+              <Badge tone="sun" dot="bg-sun-deep">Статус неизвестен</Badge>
+            </div>
+
+            <div className="mt-6 flex justify-center gap-3">
+              <Button variant="outline" size="md">Вернуться к форме</Button>
+              <Button variant="sun" size="md" icon={<Eye size={16} weight="bold" />}>
+                Проверить мои заявки
+              </Button>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-5">
+            <Panel title="Что сделать сейчас" subtitle="Перед повторной отправкой">
+              <div className="space-y-3">
+                <Bullet>Откройте список заявок и проверьте, появилась ли новая.</Bullet>
+                <Bullet>Если заявка уже есть, повторять отправку не нужно.</Bullet>
+                <Bullet>Если заявки нет, отправьте материалы ещё раз.</Bullet>
+              </div>
+            </Panel>
+            <div className="rounded-[22px] bg-sun p-5">
+              <div className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#7a5a00]">
+                <WarningCircle size={14} weight="bold" />
+                Важно
+              </div>
+              <p className="mt-2 text-[11.5px] font-bold leading-snug text-[#5e4700]">
+                Заявка не считается созданной, пока сохранение не подтверждено.
+              </p>
+            </div>
+            <div className="rounded-[22px] border border-line bg-white p-5">
+              <div className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-muted">
+                <Bell size={14} weight="fill" />
+                Уведомление
+              </div>
+              <p className="mt-2 text-[11px] font-semibold leading-relaxed text-muted">
+                Если заявка сохранилась, push о решении придёт на это устройство.
               </p>
             </div>
           </div>
@@ -588,17 +653,12 @@ function ApplicationDetail({ state }: { state: TrackStatus }) {
         <Button variant="outline" size="md" icon={<PencilSimple size={16} weight="bold" />}>
           Обновить материалы
         </Button>
-        <Button variant="soft" size="md">Отозвать</Button>
       </>
     ) : state === "published" ? (
       <Button variant="sun" size="md" icon={<Eye size={16} weight="bold" />}>
         Открыть в каталоге
       </Button>
-    ) : (
-      <Button variant="sun" size="md" icon={<UploadSimple size={16} weight="bold" />}>
-        Отправить заново
-      </Button>
-    )
+    ) : null
 
   return (
     <DesktopShell role="artist" active="tracks">
@@ -660,7 +720,7 @@ function ApplicationDetail({ state }: { state: TrackStatus }) {
             )}
 
             {state === "published" && (
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 <Panel title="Прослушивания" className="col-span-1">
                   <p className="font-display text-[24px]">18 240</p>
                   <div className="mt-2 flex items-center gap-1 text-[10.5px] font-bold text-mint">
@@ -671,10 +731,6 @@ function ApplicationDetail({ state }: { state: TrackStatus }) {
                 <Panel title="В плейлистах" className="col-span-1">
                   <p className="font-display text-[24px]">342</p>
                   <p className="mt-2 text-[10.5px] font-bold text-muted">слушателей</p>
-                </Panel>
-                <Panel title="Оценка" className="col-span-1">
-                  <MeterDots filled={4} />
-                  <p className="mt-2 text-[10.5px] font-bold text-muted">4,6 из 5</p>
                 </Panel>
               </div>
             )}
@@ -741,7 +797,9 @@ function ApplicationDetail({ state }: { state: TrackStatus }) {
               <p className="mt-2 text-[10.5px] font-semibold leading-relaxed text-muted">
                 {state === "pending"
                   ? "Сообщим, когда модератор примет решение."
-                  : "Уведомление о решении уже отправлено на почту."}
+                  : state === "published"
+                    ? "Push-уведомление о решении отправлено на устройство."
+                    : "Push-уведомление об отклонении отправлено на устройство."}
               </p>
             </div>
 
@@ -754,21 +812,9 @@ function ApplicationDetail({ state }: { state: TrackStatus }) {
                 {state === "pending"
                   ? "Изменение материалов приостановит текущее рассмотрение — модератор начнёт проверку заново."
                   : state === "rejected"
-                    ? "Исправьте замечание и отправьте трек повторно. Причина отказа сохранится в истории."
+                    ? "Причина отказа сохранена и доступна отправителю. Учтите её при подготовке следующих материалов."
                     : "Трек доступен слушателям в каталоге. Статус и доступность изменяются согласованно."}
               </p>
-            </div>
-
-            <div className="rounded-[22px] border border-line bg-white p-5">
-              <div className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-muted">
-                <ChartBar size={14} weight="bold" />
-                Действия
-              </div>
-              <div className="mt-3 space-y-2.5 text-[11px] font-bold text-ink-soft">
-                <p className="flex items-center justify-between">Скачать оригинал <ArrowSquareOut size={14} className="text-muted" /></p>
-                <p className="flex items-center justify-between">История заявки <CaretRight size={14} className="text-muted" /></p>
-                <p className="flex items-center justify-between text-rose">Удалить черновик <X size={14} /></p>
-              </div>
             </div>
           </div>
         </div>

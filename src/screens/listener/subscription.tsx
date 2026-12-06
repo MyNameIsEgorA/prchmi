@@ -50,7 +50,7 @@ export function SubscriptionScreen() {
             </p>
             <div className="mt-4 flex items-center gap-2">
               <span className="rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-bold">{PRICE} / мес</span>
-              <span className="rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-bold">Без рекламы</span>
+              <span className="rounded-full bg-white/15 px-3 py-1.5 text-[11px] font-bold">Офлайн-режим</span>
             </div>
           </div>
           <div className="absolute -bottom-6 right-3 rotate-6">
@@ -64,8 +64,6 @@ export function SubscriptionScreen() {
             {[
               { icon: <DownloadSimple size={18} weight="bold" />, title: "Скачивание", text: "Треки на устройство" },
               { icon: <WifiSlash size={18} weight="bold" />, title: "Офлайн", text: "Без подключения" },
-              { icon: <Waveform size={18} weight="bold" />, title: "320 kbps", text: "Высокое качество" },
-              { icon: <ShieldCheck size={18} weight="bold" />, title: "Без рекламы", text: "Чистое прослушивание" },
             ].map((benefit) => (
               <div key={benefit.title} className="rounded-2xl border border-line bg-white p-3.5">
                 <span className="flex size-8 items-center justify-center rounded-full bg-sun-soft text-[#7a5a00]">
@@ -75,6 +73,10 @@ export function SubscriptionScreen() {
                 <p className="text-[10px] font-semibold text-muted">{benefit.text}</p>
               </div>
             ))}
+            <div className="col-span-2 flex items-center gap-2 rounded-2xl border border-line bg-white px-3.5 py-3 text-[10.5px] font-semibold text-ink-soft">
+              <Calendar size={15} className="shrink-0 text-violet" />
+              Скачивание и офлайн-прослушивание действуют в оплаченный период.
+            </div>
           </div>
         </div>
 
@@ -184,7 +186,7 @@ export function PaymentExternalScreen() {
             <PayField label="Срок" value="12/28" className="flex-1" />
             <PayField label="CVC" value="•••" className="w-[104px]" icon={<Lock size={14} className="text-[#9aa4b6]" />} />
           </div>
-          <PayField label="Имя на карте" value="EGOR ANOKHIN" className="mt-3" />
+          <PayField label="Имя на карте" value="EGOR ANAKHIN" className="mt-3" />
           <div className="mt-3 flex items-center gap-2 rounded-lg bg-[#f4f7fb] px-3 py-2 text-[9.5px] font-semibold text-[#68738a]">
             <ShieldCheck size={14} weight="fill" className="shrink-0 text-[#3f8a62]" />
             Реквизиты обрабатываются PayWave. Volna не получает данные карты.
@@ -332,7 +334,7 @@ export function PaymentSuccessScreen() {
           </div>
 
           <div className="mt-4 w-full space-y-2">
-            {["Скачивание треков", "Офлайн-прослушивание", "Качество 320 kbps"].map((benefit) => (
+            {["Скачивание треков", "Офлайн-прослушивание", "Доступ в оплаченный период"].map((benefit) => (
               <div key={benefit} className="flex items-center gap-2.5 text-[11.5px] font-bold text-ink-soft">
                 <span className="flex size-5 items-center justify-center rounded-full bg-mint-soft text-mint">
                   <Check size={12} weight="bold" />
@@ -345,7 +347,7 @@ export function PaymentSuccessScreen() {
           <Button variant="sun" size="lg" className="mt-6 w-full">
             Начать слушать
           </Button>
-          <p className="mt-3 text-[10.5px] font-semibold text-muted">Чек отправлен на mira@volna.music</p>
+          <p className="mt-3 text-[10.5px] font-semibold text-muted">Чек об оплате сохранён в заказе</p>
         </div>
       </div>
     </MobileScreen>

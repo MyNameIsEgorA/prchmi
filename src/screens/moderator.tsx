@@ -169,7 +169,7 @@ export function ModeratorQueueScreen() {
 
               <div className="mt-4 flex items-center gap-2 rounded-xl bg-mint-soft px-3.5 py-2.5 text-[10.5px] font-bold text-mint">
                 <ShieldCheck size={15} weight="fill" />
-                Автопроверка пройдена: аудио доступно, обложка 1400×1400, метаданные заполнены
+                Автопроверка пройдена: аудио доступно, обложка загружена, метаданные заполнены
               </div>
 
               <Divider className="my-5" />
@@ -253,10 +253,10 @@ function ReviewContent() {
           <Panel title="Проверка по правилам" subtitle="Все пункты пройдены автоматически и вручную">
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: <FileAudio size={17} weight="bold" />, title: "Аудио", text: "WAV, 320 kbps, без клиппинга" },
-                { icon: <ImageSquare size={17} weight="bold" />, title: "Обложка", text: "1400 × 1400 px, без логотипов" },
+                { icon: <FileAudio size={17} weight="bold" />, title: "Аудио", text: "Файл передан и доступен" },
+                { icon: <ImageSquare size={17} weight="bold" />, title: "Обложка", text: "Изображение загружено" },
                 { icon: <ListChecks size={17} weight="bold" />, title: "Метаданные", text: "Название и исполнитель заполнены" },
-                { icon: <ShieldCheck size={17} weight="bold" />, title: "Права", text: "Подтверждены отправителем" },
+                { icon: <ShieldCheck size={17} weight="bold" />, title: "Доступ", text: "Материалы доступны модератору" },
               ].map((item) => (
                 <div key={item.title} className="flex items-start gap-3 rounded-xl border border-line bg-canvas/50 p-3.5">
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-mint-soft text-mint">
@@ -375,12 +375,12 @@ function ReviewModal({ filled }: { filled: boolean }) {
             }`}
           >
             {filled
-              ? "Обложка не соответствует требованиям: разрешение ниже 1400 × 1400 px. Загрузите изображение в более высоком качестве и отправьте заявку повторно."
+              ? "Аудиозапись обрывается до окончания трека. Загрузите полную версию и отправьте заявку повторно."
               : "Опишите, что не соответствует правилам: качество аудио, обложка, метаданные…"}
           </div>
           <div className="mt-1.5 flex items-center justify-between">
             {filled ? (
-              <span className="text-[10.5px] font-bold text-mint">Причина заполнена · 154/300</span>
+              <span className="text-[10.5px] font-bold text-mint">Причина заполнена · 86/300</span>
             ) : (
               <span className="text-[10.5px] font-bold text-rose">Укажите причину отклонения</span>
             )}
@@ -389,12 +389,12 @@ function ReviewModal({ filled }: { filled: boolean }) {
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          {["Низкое качество аудио", "Обложка не соответствует", "Неполные метаданные", "Нарушение прав"].map(
+          {["Проблема с аудио", "Обложка не соответствует", "Некорректные метаданные", "Материал не соответствует правилам"].map(
             (reason, index) => (
               <span
                 key={reason}
                 className={
-                  filled && index === 1
+                  filled && index === 0
                     ? "rounded-full border border-violet bg-violet-soft px-3 py-1.5 text-[10.5px] font-bold text-violet"
                     : "rounded-full border border-line bg-white px-3 py-1.5 text-[10.5px] font-bold text-ink-soft"
                 }
@@ -450,6 +450,54 @@ export function ModeratorRejectScreen() {
 export function ModeratorRejectConfirmScreen() {
   return (
     <DesktopShell role="moderator" active="queue" overlay={<ReviewModal filled />}>
+      <ReviewContent />
+    </DesktopShell>
+  )
+}
+
+
+function SaveErrorModal() {
+  return (
+    <div className="absolute inset-0 z-40 flex items-center justify-center bg-ink/50 p-8">
+      <div className="w-[580px] rounded-[26px] border border-line bg-white p-6 shadow-soft">
+        <div className="flex items-start gap-4">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-rose-soft text-rose">
+            <WarningCircle size={26} weight="fill" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display text-[21px] tracking-tight">Решение не сохранено</h2>
+            <p className="mt-1 text-[11px] font-semibold text-muted">
+              {REVIEW_APPLICATION.title} · {REVIEW_APPLICATION.artist} · {REVIEW_APPLICATION.id}
+            </p>
+          </div>
+          <span className="flex size-9 items-center justify-center rounded-full bg-canvas-deep text-muted">
+            <X size={16} weight="bold" />
+          </span>
+        </div>
+
+        <p className="mt-4 text-[12.5px] font-semibold leading-relaxed text-ink-soft">
+          Связь прервалась до подтверждения сохранения. Обновите статус заявки, чтобы проверить, применилось ли решение.
+        </p>
+
+        <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose/20 bg-rose-soft px-3.5 py-3 text-[10.5px] font-bold text-rose">
+          <WarningCircle size={15} weight="fill" className="mt-0.5 shrink-0" />
+          Не повторяйте решение, пока не обновите статус — иначе возможна повторная обработка.
+        </div>
+
+        <div className="mt-5 flex justify-end gap-3">
+          <Button variant="ghost" size="md">Отмена</Button>
+          <Button variant="violet" size="md" icon={<ArrowClockwise size={16} weight="bold" />}>
+            Обновить статус заявки
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function ModeratorSaveErrorScreen() {
+  return (
+    <DesktopShell role="moderator" active="queue" overlay={<SaveErrorModal />}>
       <ReviewContent />
     </DesktopShell>
   )
@@ -528,7 +576,9 @@ function DecisionSuccess({
                 <p className="text-[11.5px] font-extrabold">Уведомление отправлено</p>
               </div>
               <p className="mt-2 text-[11px] font-semibold leading-relaxed text-muted">
-                Исполнитель получил push о смене статуса заявки. Причина доступна в кабинете.
+                {published
+                  ? "Исполнитель получил push о публикации трека."
+                  : "Исполнитель получил push об отклонении. Причина доступна в кабинете."}
               </p>
             </div>
 
@@ -570,7 +620,7 @@ export function ModeratorRejectedScreen() {
       <div className="mt-4 rounded-xl border border-rose/20 bg-rose-soft p-4 text-left">
         <p className="text-[9.5px] font-extrabold uppercase tracking-wider text-rose">Причина отклонения</p>
         <p className="mt-1 text-[11.5px] font-semibold leading-relaxed text-[#8a2b30]">
-          Обложка не соответствует требованиям: разрешение ниже 1400 × 1400 px.
+          Аудиозапись обрывается до окончания трека.
         </p>
       </div>
     </DecisionSuccess>
@@ -616,8 +666,8 @@ export function ModeratorInterruptedScreen() {
                     </p>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-3">
-                    <MiniMeta label="Было" value="cover-1200.jpg" />
-                    <MiniMeta label="Стало" value="cover-1400.jpg" />
+                    <MiniMeta label="Было" value="cover-v1.jpg" />
+                    <MiniMeta label="Стало" value="cover-v2.jpg" />
                     <MiniMeta label="Отправитель" value="Аня Волкова" />
                     <MiniMeta label="Новая отправка" value="06.12.2026, 11:58" />
                   </div>
@@ -672,11 +722,6 @@ export function ModeratorHistoryScreen() {
         <PageHeader
           title="История решений"
           subtitle="Все рассмотренные заявки, причины отказов и решения модераторов"
-          actions={
-            <Button variant="outline" size="md" icon={<FileText size={16} weight="bold" />}>
-              Экспорт CSV
-            </Button>
-          }
         />
 
         <div className="mt-5 flex items-center justify-between">
